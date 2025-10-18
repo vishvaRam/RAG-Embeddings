@@ -1,0 +1,6 @@
+uv
+rich
+elasticsearch
+langchain-google-genai
+python-dotenv
+tqdm

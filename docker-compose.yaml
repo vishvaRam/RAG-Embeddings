@@ -1,0 +1,22 @@
+services:
+  emb-service:
+    container_name: emb_service
+    build: .
+      
+    environment:
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY}"
+      ELASTICSEARCH_PORT: 9200
+      ELASTICSEARCH_HOST: "localhost"
+      INDEX_NAME: "documents"
+
+    ipc: host
+    network_mode: "host" 
+    ulimits:
+      memlock: -1
+      stack: 67108864
+      
+    # networks:
+    #   - shared_app_network 
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
